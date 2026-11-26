@@ -48,8 +48,9 @@ services:
   # Carga inicial: roda uma vez, depois que os três bancos estão saudáveis, e termina.
   # --se-vazio: se o MongoDB já tem usuários, não apaga nada (os dados sobrevivem a restart).
   carga:
-    build: .
+    # a imagem é construída pelo serviço app; dois builds da mesma tag em paralelo falham
     image: conecta-talentos:local
+    pull_policy: never # nunca baixar de registro: a tag e local, sem isto o Compose tenta o pull antes do build e mostra pull access denied
     command: ["python", "scripts/carga_inicial.py", "--se-vazio"]
     restart: "no"
     env_file: .env
