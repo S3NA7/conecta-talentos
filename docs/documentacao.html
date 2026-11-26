@@ -1,0 +1,723 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conecta Talentos: Documentação do Projeto</title>
+<style>
+  :root {
+    --azul: #0b2a63; --azul-medio: #1f5fbf; --fundo-suave: #eef3fb; --linha: #d6deea;
+    --texto: #1c2430; --texto-suave: #4a5566; --codigo-fundo: #111a2e; --codigo-texto: #dfe6f3;
+    --mongo: #00684a; --redis: #c6302b; --neo4j: #0b5cad;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; color: var(--texto); background: #fff;
+         font: 15px/1.6 "Segoe UI", "Noto Sans", system-ui, sans-serif; }
+  main { max-width: 900px; margin: 0 auto; padding: 48px 32px 64px; }
+  h1 { font-size: 2.3rem; color: var(--azul); margin: 8px 0 4px; text-align: center; letter-spacing: -0.5px; }
+  h2 { font-size: 1.5rem; color: var(--azul); border-bottom: 3px solid var(--azul-medio);
+       padding-bottom: 6px; margin: 44px 0 16px; page-break-after: avoid; }
+  h3 { font-size: 1.12rem; color: var(--azul-medio); margin: 26px 0 8px; page-break-after: avoid; }
+  p, li { max-width: 70ch; }
+  a { color: var(--azul-medio); }
+  code { font: 0.88em Consolas, "Cascadia Mono", monospace; background: #eef1f6; padding: 1px 5px; border-radius: 4px; }
+  pre { background: var(--codigo-fundo); color: var(--codigo-texto); padding: 16px 18px; border-radius: 8px;
+        overflow-x: auto; font: 12.5px/1.5 Consolas, "Cascadia Mono", monospace; page-break-inside: avoid; }
+  pre code { background: none; padding: 0; color: inherit; font-size: inherit; }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0 18px; font-size: 0.92rem; page-break-inside: auto; }
+  th { background: var(--azul); color: #fff; text-align: left; padding: 8px 10px; font-weight: 600; }
+  td { padding: 7px 10px; border-bottom: 1px solid var(--linha); vertical-align: top; }
+  tr:nth-child(even) td { background: #f6f8fc; }
+  tr { page-break-inside: avoid; }
+  .selos { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 26px; }
+  .selo { display: inline-flex; font: 600 11px/1 "Segoe UI", sans-serif; letter-spacing: 1.2px; text-transform: uppercase; }
+  .selo span { padding: 7px 12px; }
+  .selo span:first-child { background: #555c66; color: #fff; }
+  .selo span:last-child { color: #fff; }
+  .subtitulo { text-align: center; color: var(--azul-medio); font-weight: 600; font-size: 1.12rem; margin: 0; }
+  .descricao { text-align: center; font-style: italic; color: var(--texto-suave); margin: 6px auto 20px; }
+  .stack { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-bottom: 8px; }
+  .stack span { background: #23272e; color: #fff; font-size: 12px; padding: 4px 9px; border-radius: 3px; }
+  .nota { background: var(--fundo-suave); border-left: 4px solid var(--azul-medio); padding: 12px 16px; margin: 14px 0; }
+  .nota p { margin: 0; }
+  .banco { display: inline-block; color: #fff; font-weight: 700; font-size: 0.78rem; padding: 1px 7px; border-radius: 4px; }
+  .b-mongo { background: var(--mongo); } .b-redis { background: var(--redis); } .b-neo4j { background: var(--neo4j); }
+  .indice { columns: 2; column-gap: 32px; padding-left: 20px; }
+  .ok { color: #1a7f37; font-weight: 600; }
+  hr { border: 0; border-top: 1px solid var(--linha); margin: 32px 0; }
+  footer { text-align: center; color: var(--texto-suave); font-size: 0.9rem; margin-top: 48px; }
+  @media print {
+    main { padding: 0 6px; max-width: none; }
+    h2 { margin-top: 30px; }
+    a { color: inherit; text-decoration: none; }
+  }
+</style>
+</head>
+<body>
+<main>
+
+<div class="selos">
+  <div class="selo"><span>Status</span><span style="background:#1f5fbf">Pronto para defesa</span></div>
+  <div class="selo"><span>Versão</span><span style="background:#0b2a63">1.0.0</span></div>
+  <div class="selo"><span>Licença</span><span style="background:#5b9b1f">Acadêmica</span></div>
+  <div class="selo"><span>Testes</span><span style="background:#1a7f37">159 aprovados</span></div>
+</div>
+
+<h1>Conecta Talentos</h1>
+<p class="subtitulo">Rede social profissional com busca de mentores</p>
+<p class="descricao">Aplicação em Python e Streamlit que usa MongoDB, Redis e Neo4j ao mesmo tempo,
+cada um no papel em que é mais forte (persistência poliglota).</p>
+
+<div class="stack">
+  <span>Python 3.11</span><span>Streamlit 1.67</span><span>MongoDB 8.0</span>
+  <span>Redis 8.2</span><span>Neo4j 5.26</span><span>Docker Compose</span><span>pytest 9.2</span>
+</div>
+
+<hr>
+
+<h2 id="equipe">Equipe</h2>
+
+<div class="nota"><p>Projeto final da disciplina <strong>Implementação de Bancos de Dados NoSQL</strong>.
+Professor: Ricardo Roberto de Lima. Estudo de Caso 02: Rede Social Profissional e Plataforma de
+Talentos/Mentoria.</p></div>
+
+<p>Cada integrante é responsável por uma parte do sistema: estuda o código dela, responde às perguntas
+da arguição sobre ela e narra o trecho da demonstração em que ela aparece.</p>
+
+<table>
+  <tr><th>Integrante</th><th>Responsabilidade</th><th>Arquivos principais</th></tr>
+  <tr><td><strong>Flávia</strong></td><td>MongoDB: documentos, esquema e anexos</td>
+      <td><code>mongo_service.py</code>, <code>carga_mongo.py</code></td></tr>
+  <tr><td><strong>Eduardo</strong></td><td>Redis: sessão, presença, notificações e cache</td>
+      <td><code>redis_service.py</code>, <code>carga_redis.py</code>, <code>presenca_notificacoes.py</code></td></tr>
+  <tr><td><strong>Joalisson</strong></td><td>Neo4j: grafo, Cypher e recomendação</td>
+      <td><code>neo4j_service.py</code>, <code>carga_neo4j.py</code>, <code>rede_mentores.py</code>, <code>grafo.py</code></td></tr>
+  <tr><td><strong>Arthur</strong></td><td>Orquestrador: integração entre os três bancos</td>
+      <td><code>orquestrador.py</code>, <code>erros.py</code>, <code>disjuntor.py</code></td></tr>
+  <tr><td><strong>Paulo</strong></td><td>Interface Streamlit: telas, login e painel Bastidores</td>
+      <td><code>Inicio.py</code>, <code>estado.py</code>, <code>entrada.py</code>, <code>feed_perfil.py</code>, <code>bastidores.py</code></td></tr>
+  <tr><td><strong>Luis</strong></td><td>Infraestrutura, carga de dados e testes</td>
+      <td><code>docker-compose.yml</code>, <code>Dockerfile</code>, <code>config.py</code>, <code>carga_inicial.py</code>, <code>tests/</code></td></tr>
+</table>
+
+<h2 id="indice">Índice</h2>
+<ol class="indice">
+  <li><a href="#sobre">Sobre o projeto</a></li>
+  <li><a href="#poliglota">Por que cada dado está em cada banco</a></li>
+  <li><a href="#funcionalidades">Funcionalidades</a></li>
+  <li><a href="#stack">Stack tecnológica</a></li>
+  <li><a href="#arquitetura">Arquitetura</a></li>
+  <li><a href="#requisitos">Requisitos e rastreabilidade</a></li>
+  <li><a href="#casos">Casos de uso</a></li>
+  <li><a href="#modelo">Modelo de dados</a></li>
+  <li><a href="#consistencia">Consistência e falhas</a></li>
+  <li><a href="#seguranca">Segurança</a></li>
+  <li><a href="#consultas">Referência de consultas</a></li>
+  <li><a href="#testes">Testes e validação</a></li>
+  <li><a href="#pastas">Estrutura de pastas</a></li>
+  <li><a href="#executar">Como executar</a></li>
+  <li><a href="#uso">Instruções de uso e roteiro da demonstração</a></li>
+  <li><a href="#limitacoes">Limitações e trabalhos futuros</a></li>
+  <li><a href="#referencias">Referências</a></li>
+</ol>
+
+<h2 id="sobre">1. Sobre o projeto</h2>
+
+<p>O <strong>Conecta Talentos</strong> é uma rede social profissional voltada a encontrar mentores.
+A pessoa monta um perfil rico, publica na linha do tempo, se conecta com outras e descobre por quem a
+rede dela chega até alguém que domina o que ela quer aprender.</p>
+
+<p>O problema escolhido tem três tipos de dado com necessidades diferentes, e isso justifica três bancos:</p>
+<ul>
+  <li><strong>Dado que precisa durar e tem forma variável:</strong> perfis, posts, anexos e histórico de notificações.</li>
+  <li><strong>Dado quente, pequeno, que muda a cada segundo:</strong> quem está online, sessões e contador de notificações.</li>
+  <li><strong>Dado que é feito de ligações:</strong> quem conhece quem, quem sabe o quê e quem trabalhou onde.</li>
+</ul>
+
+<p>Cada tela tem um painel recolhível, <strong>Bastidores</strong>, que lista os comandos que a última
+ação enviou a cada banco, com o tempo de cada um. É assim que a demonstração mostra os três bancos
+trabalhando ao mesmo tempo, como o enunciado pede.</p>
+
+<h2 id="poliglota">2. Por que cada dado está em cada banco</h2>
+
+<table>
+  <tr><th>Banco</th><th>O que guarda</th><th>Por que ele</th></tr>
+  <tr><td><span class="banco b-mongo">MongoDB</span></td>
+      <td>Perfis (experiências, formação, certificações), posts com curtidas e comentários, anexos no GridFS, histórico de notificações</td>
+      <td>Documentos de forma variável, lidos inteiros, sem JOIN. É o dado que precisa durar.</td></tr>
+  <tr><td><span class="banco b-redis">Redis</span></td>
+      <td>Sessões com prazo de validade, presença online, contador e lista curta de notificações, cache de leitura</td>
+      <td>Dado quente, pequeno, que muda a cada segundo e pode ser perdido sem prejuízo. Operações atômicas em memória.</td></tr>
+  <tr><td><span class="banco b-neo4j">Neo4j</span></td>
+      <td>Rede de conexões, habilidades, histórico profissional, interesses de aprendizado</td>
+      <td>As perguntas são sobre caminhos ("como chego nessa pessoa?"). Percorrer vizinhos custa o mesmo
+          qualquer que seja o tamanho da base (<em>index-free adjacency</em>).</td></tr>
+</table>
+
+<div class="nota"><p><strong>Chave que liga os três bancos:</strong> o <code>id</code> do usuário
+(<code>u001</code>, <code>u002</code>...). É o <code>_id</code> no MongoDB, a propriedade <code>id</code>
+do nó <code>:Pessoa</code> no Neo4j e o sufixo das chaves no Redis (<code>notif:nao_lidas:u001</code>).</p></div>
+
+<h2 id="funcionalidades">3. Funcionalidades</h2>
+
+<h3>Entrada</h3>
+<ul>
+  <li>Login com e-mail e senha; cadastro de nova conta.</li>
+  <li>Modo demonstração: "Entrar como..." troca de usuário sem digitar senha, pelo mesmo fluxo de login.</li>
+  <li>Barra lateral com o usuário logado, o sininho de notificações e o estado de cada banco (conectado ou fora do ar).</li>
+</ul>
+
+<h3>Tela 1: Feed e Perfil</h3>
+<ul>
+  <li>Feed com os meus posts e os das minhas conexões; a bolinha de "online" de cada autor vem do Redis.</li>
+  <li>Publicar post com texto, tags e anexo (PNG, JPEG ou PDF, até 5 MB, guardado no GridFS).</li>
+  <li>Curtir e comentar; "tags em alta" calculadas por agregação e guardadas em cache por 60 s.</li>
+  <li>Perfil com resumo, experiências, formação, certificações; habilidades, empresas e número de conexões vêm do grafo.</li>
+  <li>Editar perfil: dados básicos, experiências, formação, certificações, habilidades com nível de 1 a 5 e disponibilidade para mentoria.</li>
+</ul>
+
+<h3>Tela 2: Presença e Notificações</h3>
+<ul>
+  <li>Indicadores de quantos estão online, notificações não lidas e sessões ativas.</li>
+  <li>Lista de profissionais online e offline, com "visto por último há...".</li>
+  <li>Notificações recentes (Redis) e histórico (MongoDB); botão "Marcar todas como lidas".</li>
+  <li>Minhas sessões, com tempo restante e botão "Encerrar".</li>
+  <li>Atualização automática a cada 5 s, sem recarregar a página.</li>
+  <li>Simulador para a demonstração: coloca usuários de exemplo online e gera notificações.</li>
+</ul>
+
+<h3>Tela 3: Rede e Mentores</h3>
+<ul>
+  <li>Graus de separação: o caminho até uma pessoa, desenhado no grafo e em texto ("Você → Eduarda → Marina: 2 graus"), com o caso "não há caminho".</li>
+  <li>Minha rede: grafo interativo até o 2º grau e lista por grau.</li>
+  <li>Buscar mentores: escolho o que quero aprender e recebo mentores ordenados, cada um com o porquê; botões "Conectar" e "Pedir mentoria".</li>
+  <li>Pessoas que talvez você conheça (amigos de amigos) e "Quem domina uma habilidade?".</li>
+</ul>
+
+<h2 id="stack">4. Stack tecnológica</h2>
+
+<table>
+  <tr><th>Tecnologia</th><th>Versão</th><th>Finalidade</th></tr>
+  <tr><td>Python</td><td>3.11</td><td>Linguagem da aplicação, da carga e dos testes</td></tr>
+  <tr><td>Streamlit</td><td>1.67.0</td><td>Interface web e orquestração das telas</td></tr>
+  <tr><td>pymongo</td><td>4.20.0</td><td>Driver oficial do MongoDB, inclusive GridFS</td></tr>
+  <tr><td>redis-py</td><td>8.1.0</td><td>Cliente oficial do Redis</td></tr>
+  <tr><td>neo4j (driver)</td><td>6.4.1</td><td>Driver oficial do Neo4j, protocolo Bolt</td></tr>
+  <tr><td>pyvis</td><td>0.3.2</td><td>Desenho do grafo da rede, funcionando sem internet</td></tr>
+  <tr><td>Pillow</td><td>13.0.0</td><td>Conferência de que o anexo é mesmo uma imagem</td></tr>
+  <tr><td>python-dotenv</td><td>1.2.2</td><td>Leitura do arquivo <code>.env</code></td></tr>
+  <tr><td>pytest</td><td>9.2.0</td><td>Testes automatizados, com o <code>AppTest</code> do Streamlit para as telas</td></tr>
+</table>
+
+<table>
+  <tr><th>Serviço (Docker Compose)</th><th>Imagem</th><th>Porta (só 127.0.0.1)</th></tr>
+  <tr><td>mongo</td><td><code>mongo:8.0</code></td><td>27017</td></tr>
+  <tr><td>redis</td><td><code>redis:8.2-alpine</code></td><td>6379</td></tr>
+  <tr><td>neo4j</td><td><code>neo4j:5.26-community</code></td><td>7474 (Browser), 7687 (Bolt)</td></tr>
+  <tr><td>carga</td><td><code>conecta-talentos:local</code></td><td>nenhuma: roda uma vez e termina</td></tr>
+  <tr><td>app</td><td><code>conecta-talentos:local</code> (<code>python:3.11-slim</code>)</td><td>8501</td></tr>
+  <tr><td>mongo-express, redisinsight</td><td>opcionais, perfil <code>ferramentas</code></td><td>8081, 5540</td></tr>
+</table>
+
+<h2 id="arquitetura">5. Arquitetura</h2>
+
+<p>A aplicação segue a arquitetura obrigatória do enunciado: o Streamlit é o orquestrador central e
+fala diretamente com os três bancos pelos drivers oficiais. Por dentro, o código tem três camadas.</p>
+
+<pre><code>                 navegador (http://127.0.0.1:8501)
+                                |
+                +---------------+----------------+
+                |   Streamlit: app/Inicio.py     |   páginas em app/paginas/
+                |   Feed e Perfil | Presença e   |   (não importam drivers)
+                |   Notificações | Rede e        |
+                |   Mentores | painel Bastidores |
+                +---------------+----------------+
+                                |
+                +---------------+----------------+
+                | app/servicos/orquestrador.py   |   um método por ação que cruza bancos
+                +----+-----------+-----------+---+
+                     |           |           |
+              MongoService  RedisService  Neo4jService   uma classe por banco
+                     |           |           |
+                  MongoDB      Redis       Neo4j          containers do Docker Compose
+                  :27017       :6379    :7474 / :7687</code></pre>
+
+<table>
+  <tr><th>Camada</th><th>Onde</th><th>Regra</th></tr>
+  <tr><td>Páginas</td><td><code>app/paginas/</code>, <code>app/componentes/</code></td><td>Só interface. Nunca importam driver de banco.</td></tr>
+  <tr><td>Orquestrador</td><td><code>app/servicos/orquestrador.py</code></td><td>Um método por ação de negócio que envolve mais de um banco. A persistência poliglota fica explícita aqui.</td></tr>
+  <tr><td>Serviços</td><td><code>app/servicos/*_service.py</code></td><td>Uma classe por banco, no formato do item 3.2 do enunciado: driver no construtor, <code>close()</code>, um método por consulta, parâmetros em vez de texto montado.</td></tr>
+</table>
+
+<h3>Fluxo de login</h3>
+<pre><code>Navegador          Streamlit / Orquestrador          MongoDB        Redis
+    |-- e-mail e senha -->|                                |              |
+    |                     |-- usuarios.find_one(email) --->|              |
+    |                     |&lt;-- documento com senha_hash ---|              |
+    |                     |   confere PBKDF2 (compare_digest)             |
+    |                     |-- HSET sessao:{token} + EXPIRE 1800 --------->|
+    |                     |-- SADD usuario:{id}:sessoes, ZADD presenca -->|
+    |&lt;-- token na sessão da aba                                           |
+    |-- cada clique ----->|-- valida token e renova o TTL --------------->|</code></pre>
+
+<h3>Fluxo "Publicar post" (toca os três bancos)</h3>
+<table>
+  <tr><th>Ordem</th><th>Banco</th><th>Comando</th><th>Papel</th></tr>
+  <tr><td>1</td><td><span class="banco b-mongo">MongoDB</span></td><td>GridFS <code>put</code> (se houver anexo) e <code>posts.insert_one</code></td><td>Ação principal</td></tr>
+  <tr><td>2</td><td><span class="banco b-redis">Redis</span></td><td><code>DEL cache:tags_em_alta</code></td><td>Invalida o cache</td></tr>
+  <tr><td>3</td><td><span class="banco b-neo4j">Neo4j</span></td><td><code>MATCH (:Pessoa {id:$id})-[:CONECTADO_COM]-(outra)</code></td><td>Descobre quem notificar</td></tr>
+  <tr><td>4</td><td><span class="banco b-mongo">MongoDB</span> + <span class="banco b-redis">Redis</span></td><td><code>notificacoes.insert_many</code>, <code>INCR notif:nao_lidas:{id}</code>, <code>LPUSH</code> + <code>LTRIM</code></td><td>Efeito colateral (melhor esforço)</td></tr>
+</table>
+
+<h3>Todos os fluxos que cruzam bancos</h3>
+<table>
+  <tr><th>Ação</th><th>MongoDB</th><th>Redis</th><th>Neo4j</th></tr>
+  <tr><td>Login</td><td>busca usuário, confere senha</td><td>cria sessão com TTL, marca presença</td><td>não participa</td></tr>
+  <tr><td>Cadastro</td><td>insere perfil</td><td>não participa</td><td>cria nó <code>:Pessoa</code></td></tr>
+  <tr><td>Publicar post</td><td>post, anexo e notificações</td><td>contador e lista de cada conexão; invalida cache das tags</td><td>busca minhas conexões</td></tr>
+  <tr><td>Conectar</td><td>notificação</td><td>contador do outro; invalida cache</td><td>cria o relacionamento</td></tr>
+  <tr><td>Abrir perfil</td><td>perfil, se não estiver em cache</td><td>cache-aside; presença</td><td>habilidades e nº de conexões</td></tr>
+  <tr><td>Montar feed</td><td>posts dos ids recebidos</td><td>presença dos autores</td><td>ids das conexões</td></tr>
+  <tr><td>Editar experiência</td><td><code>$push</code> / <code>$pull</code></td><td>apaga cache do perfil</td><td>cria ou remove <code>TRABALHA_EM</code></td></tr>
+  <tr><td>Editar título</td><td><code>usuarios</code> e <code>posts.autor</code></td><td>apaga cache do perfil</td><td>atualiza <code>:Pessoa.titulo</code></td></tr>
+  <tr><td>Sair</td><td>não participa</td><td>apaga sessão, remove presença</td><td>não participa</td></tr>
+</table>
+
+<h2 id="requisitos">6. Requisitos e rastreabilidade</h2>
+
+<h3>Requisitos funcionais</h3>
+<p>Cada requisito aponta o teste automatizado que o comprova (pasta <code>tests/</code>).</p>
+<table>
+  <tr><th>Código</th><th>Requisito</th><th>Critério de aceitação</th><th>Teste que comprova</th></tr>
+  <tr><td>RF01</td><td>Cadastrar conta</td><td>A conta existe no MongoDB e no Neo4j; e-mail repetido é recusado sem deixar nó órfão no grafo</td><td><code>test_cadastro_grava_nos_dois_bancos</code>, <code>test_cadastro_com_email_repetido_nao_deixa_no_orfao</code></td></tr>
+  <tr><td>RF02</td><td>Autenticar usuário</td><td>Login válido cria sessão com TTL e presença; credencial inválida é recusada</td><td><code>test_login_cria_sessao_e_presenca</code>, <code>test_login_invalido</code></td></tr>
+  <tr><td>RF03</td><td>Manter perfil estendido</td><td>Experiências, formação e certificações entram e saem do documento; experiência também vira relacionamento no grafo</td><td><code>test_perfil_flexivel_push_e_pull</code>, <code>test_experiencia_vai_para_mongo_e_grafo</code></td></tr>
+  <tr><td>RF04</td><td>Publicar post com anexo</td><td>Post salvo com tags normalizadas; anexo PNG, JPEG ou PDF no GridFS; entrada inválida recusada</td><td><code>test_publicar_normaliza_tags_e_notifica_conexoes</code>, <code>test_publicar_com_anexo</code>, <code>test_publicar_recusa_entradas_invalidas</code></td></tr>
+  <tr><td>RF05</td><td>Curtir e comentar</td><td>Curtir alterna; comentar notifica o autor</td><td><code>test_curtir_alterna_e_comentar</code>, <code>test_comentar_notifica_autor_e_pedir_mentoria_notifica_mentor</code></td></tr>
+  <tr><td>RF06</td><td>Montar feed</td><td>Mostra só os meus posts e os das minhas conexões</td><td><code>test_feed_so_tem_conexoes_e_eu</code></td></tr>
+  <tr><td>RF07</td><td>Exibir presença online/offline</td><td>Está online quem deu sinal nos últimos 90 s; sinal vencido sai da lista</td><td><code>test_presenca_expira_pela_janela</code>, <code>test_painel_presenca_limpa_sinal_vencido</code></td></tr>
+  <tr><td>RF08</td><td>Gerenciar sessões ativas</td><td>Sessão expira, renova o TTL a cada uso e pode ser encerrada</td><td><code>test_sessao_expira_e_some_da_lista</code>, <code>test_validar_renova_ttl</code>, <code>test_encerrar_ultima_sessao_marca_offline</code></td></tr>
+  <tr><td>RF09</td><td>Contar notificações não lidas</td><td>Contador sobe em tempo real e zera ao marcar como lidas; lista recente limitada a 20</td><td><code>test_notificacoes_contador_e_lista_limitada</code>, <code>test_notificacoes_e_marcar_lidas</code></td></tr>
+  <tr><td>RF10</td><td>Conectar pessoas</td><td>Conexão é única, sem direção, e notifica uma vez só</td><td><code>test_conectar_e_idempotente_e_sem_direcao</code>, <code>test_conectar_notifica_uma_vez_so</code></td></tr>
+  <tr><td>RF11</td><td>Calcular graus de separação</td><td>Menor caminho correto; "sem caminho" e pessoa inexistente tratados</td><td><code>test_menor_caminho</code>, <code>test_sem_caminho_e_pessoa_inexistente</code></td></tr>
+  <tr><td>RF12</td><td>Recomendar mentores</td><td>Ordem por pontuação, com o porquê; funciona sem conexões e sem interesses</td><td><code>test_mentores_pontuacao_e_ordem</code>, <code>test_mentores_sem_conexoes_e_sem_interesses</code></td></tr>
+  <tr><td>RF13</td><td>Sugerir conexões</td><td>Amigos de amigos, ordenados por conexões em comum</td><td><code>test_sugerir_conexoes</code></td></tr>
+  <tr><td>RF14</td><td>Mostrar os bastidores</td><td>Cada ação lista os comandos enviados aos três bancos, com tempo</td><td><code>test_acoes_aparecem_no_registro_com_os_tres_bancos</code></td></tr>
+</table>
+
+<h3>Requisitos não funcionais</h3>
+<table>
+  <tr><th>Código</th><th>Requisito</th><th>Critério de aceitação</th><th>Onde é garantido</th></tr>
+  <tr><td>RNF01</td><td>Persistência poliglota</td><td>Cada dado no banco adequado à sua natureza (seção 2)</td><td><code>orquestrador.py</code></td></tr>
+  <tr><td>RNF02</td><td>Subida em um comando</td><td><code>docker compose up -d --build</code> sobe bancos, carga e aplicação, nessa ordem</td><td><code>docker-compose.yml</code> (healthcheck e <code>depends_on</code>)</td></tr>
+  <tr><td>RNF03</td><td>Tolerância a banco fora do ar</td><td>Banco parado vira aviso na tela, nunca traceback; depois de uma falha, 10 s sem nova tentativa</td><td><code>BancoIndisponivel</code>, <code>disjuntor.py</code>; testes <code>test_*_fora_do_ar_*</code></td></tr>
+  <tr><td>RNF04</td><td>Senha nunca em texto puro</td><td>Banco guarda só <code>pbkdf2$sal$hash</code>, 100.000 iterações, sal aleatório</td><td><code>seguranca.py</code>; <code>test_buscar_usuario_nao_devolve_senha</code></td></tr>
+  <tr><td>RNF05</td><td>Consulta sem injeção</td><td>Todo Cypher usa <code>$parâmetros</code>; texto com aspas não quebra a consulta</td><td><code>neo4j_service.py</code>; <code>test_habilidade_com_aspas_usa_parametros</code></td></tr>
+  <tr><td>RNF06</td><td>Tempo real</td><td>Painel de presença atualiza sozinho a cada 5 s (<code>st.fragment</code>)</td><td><code>presenca_notificacoes.py</code></td></tr>
+  <tr><td>RNF07</td><td>Carga reprodutível e segura</td><td>Carga sempre gera o mesmo conteúdo; recusa banco remoto sem <code>--confirmar-remoto</code></td><td><code>carga_inicial.py</code>, <code>enderecos_sao_locais</code>; <code>tests/test_carga.py</code></td></tr>
+  <tr><td>RNF08</td><td>Acesso só local</td><td>Todas as portas publicadas apenas em 127.0.0.1</td><td><code>docker-compose.yml</code></td></tr>
+</table>
+
+<h3>Atendimento ao enunciado</h3>
+<table>
+  <tr><th>Exigência do enunciado</th><th>Onde é atendida</th></tr>
+  <tr><td>Python, Streamlit, MongoDB, Redis e Neo4j; Streamlit conectado diretamente aos três</td><td><code>app/Inicio.py</code> e <code>app/servicos/</code> (drivers oficiais)</td></tr>
+  <tr><td>Código organizado e comentado, com <code>requirements.txt</code> ou Docker Compose</td><td>os dois; três camadas com comentários em português</td></tr>
+  <tr><td>Scripts de criação de coleções, índices e carga nos três bancos</td><td><code>scripts/carga_inicial.py</code> e as três cargas; <code>criar_esquema</code> nos serviços</td></tr>
+  <tr><td>Item 3.1: variáveis <code>NEO4J_URI</code>, <code>NEO4J_USERNAME</code>, <code>NEO4J_PASSWORD</code>, <code>NEO4J_DATABASE</code></td><td><code>.env.example</code> e <code>app/config.py</code></td></tr>
+  <tr><td>Item 3.2: classe de serviço com driver, <code>close()</code> e consultas parametrizadas</td><td><code>Neo4jService</code>; <code>MongoService</code> e <code>RedisService</code> seguem o mesmo formato</td></tr>
+  <tr><td>MongoDB: perfil estendido, posts e anexos multimídia</td><td>coleções <code>usuarios</code>, <code>posts</code>; GridFS</td></tr>
+  <tr><td>Redis: presença, sessões e contador de não lidas</td><td><code>presenca:online</code>, <code>sessao:{token}</code>, <code>notif:nao_lidas:{id}</code></td></tr>
+  <tr><td>Neo4j: <code>CONECTADO_COM</code>, <code>POSSUI_HABILIDADE</code>, <code>TRABALHA_EM</code> e <code>shortestPath</code></td><td><code>Neo4jService</code>: <code>conectar</code>, <code>definir_habilidade</code>, <code>registrar_trabalho</code>, <code>menor_caminho</code></td></tr>
+  <tr><td>Três telas mínimas</td><td><code>feed_perfil.py</code>, <code>presenca_notificacoes.py</code>, <code>rede_mentores.py</code></td></tr>
+  <tr><td>Demonstração com chamadas nos três bancos</td><td>painel Bastidores em todas as telas</td></tr>
+</table>
+
+<h2 id="casos">7. Casos de uso</h2>
+<table>
+  <tr><th>Código</th><th>Caso de uso</th><th>Ator</th><th>Bancos envolvidos</th></tr>
+  <tr><td>UC01</td><td>Criar conta</td><td>Visitante</td><td>MongoDB, Neo4j</td></tr>
+  <tr><td>UC02</td><td>Entrar no sistema</td><td>Profissional</td><td>MongoDB, Redis</td></tr>
+  <tr><td>UC03</td><td>Editar perfil, habilidades e disponibilidade para mentoria</td><td>Profissional</td><td>MongoDB, Redis, Neo4j</td></tr>
+  <tr><td>UC04</td><td>Publicar post com anexo</td><td>Profissional</td><td>MongoDB, Redis, Neo4j</td></tr>
+  <tr><td>UC05</td><td>Curtir e comentar post</td><td>Profissional</td><td>MongoDB, Redis</td></tr>
+  <tr><td>UC06</td><td>Acompanhar presença e notificações</td><td>Profissional</td><td>Redis, MongoDB</td></tr>
+  <tr><td>UC07</td><td>Encerrar uma sessão ativa</td><td>Profissional</td><td>Redis</td></tr>
+  <tr><td>UC08</td><td>Ver graus de separação até alguém</td><td>Profissional</td><td>Neo4j</td></tr>
+  <tr><td>UC09</td><td>Buscar mentor e pedir mentoria</td><td>Profissional</td><td>Neo4j, MongoDB, Redis</td></tr>
+  <tr><td>UC10</td><td>Conectar-se a outra pessoa</td><td>Profissional</td><td>Neo4j, MongoDB, Redis</td></tr>
+  <tr><td>UC11</td><td>Sair</td><td>Profissional</td><td>Redis</td></tr>
+</table>
+
+<h2 id="modelo">8. Modelo de dados</h2>
+
+<h3><span class="banco b-mongo">MongoDB</span> banco <code>conecta_talentos</code></h3>
+
+<p><strong>Coleção <code>usuarios</code></strong>: validação <code>$jsonSchema</code> exige só <code>nome</code>,
+<code>email</code> e <code>titulo</code>; o resto é livre (esquema flexível com garantia mínima). Índice único em <code>email</code>.</p>
+<pre><code>{
+  "_id": "u007",
+  "nome": "Marina Albuquerque",
+  "email": "marina@exemplo.com",
+  "senha_hash": "pbkdf2$&lt;sal&gt;$&lt;hash&gt;",
+  "titulo": "Engenheira de Dados Sênior",
+  "resumo": "...",
+  "localizacao": { "cidade": "João Pessoa", "estado": "PB" },
+  "experiencias": [ { "empresa": "DataNorte", "cargo": "Engenheira de Dados",
+                      "inicio": "2021-03", "fim": null, "tecnologias": ["Python", "Spark"] } ],
+  "formacao": [ { "instituicao": "UNIPÊ", "curso": "Ciência da Computação", "nivel": "Graduação" } ],
+  "certificacoes": [ { "nome": "MongoDB Associate Developer", "emissor": "MongoDB", "ano": 2024 } ],
+  "criado_em": ISODate
+}</code></pre>
+
+<p><strong>Coleção <code>posts</code></strong>: <code>autor</code> é uma cópia pequena do autor (padrão
+<em>extended reference</em>), para montar o feed sem buscar cada perfil. Curtidas e comentários são embutidos
+porque pertencem ao post e são lidos com ele. Índices <code>{autor_id: 1, criado_em: -1}</code>,
+<code>{criado_em: -1}</code> e <code>{tags: 1}</code>.</p>
+<pre><code>{
+  "_id": ObjectId,
+  "autor_id": "u007",
+  "autor": { "nome": "Marina Albuquerque", "titulo": "Engenheira de Dados Sênior" },
+  "texto": "...",
+  "tags": ["dados", "carreira"],
+  "anexos": [ { "arquivo_id": ObjectId(GridFS), "nome": "grafico.png", "tipo": "image/png", "tamanho": 48213 } ],
+  "curtidas": ["u002", "u015"],
+  "comentarios": [ { "autor_id": "u002", "autor_nome": "...", "texto": "...", "criado_em": ISODate } ],
+  "criado_em": ISODate
+}</code></pre>
+
+<p><strong>Anexos:</strong> GridFS (<code>fs.files</code> e <code>fs.chunks</code>), porque um documento tem limite de 16 MB e o arquivo
+não precisa ser lido junto com o post. O post guarda só a referência.</p>
+
+<p><strong>Coleção <code>notificacoes</code></strong>: histórico durável. Índice <code>{usuario_id: 1, criado_em: -1}</code> e índice TTL de
+30 dias em <code>criado_em</code>, que apaga sozinho o que é antigo.</p>
+<pre><code>{ "_id": ObjectId, "usuario_id": "u007", "tipo": "conexao | post | curtida | comentario | mentoria",
+  "de": { "id": "u002", "nome": "..." }, "texto": "...", "lida": false, "criado_em": ISODate }</code></pre>
+
+<h3><span class="banco b-redis">Redis</span> chaves</h3>
+<table>
+  <tr><th>Chave</th><th>Tipo</th><th>Conteúdo</th><th>Expira</th></tr>
+  <tr><td><code>sessao:{token}</code></td><td>HASH</td><td><code>usuario_id</code>, <code>nome</code>, <code>login_em</code>, <code>ultimo_acesso</code></td><td>30 min, renovado a cada uso</td></tr>
+  <tr><td><code>usuario:{id}:sessoes</code></td><td>SET</td><td>tokens ativos do usuário</td><td>não expira</td></tr>
+  <tr><td><code>presenca:online</code></td><td>ZSET</td><td>membro = id, score = horário do último sinal</td><td>limpeza por score (janela de 90 s)</td></tr>
+  <tr><td><code>presenca:visto</code></td><td>HASH</td><td>id → horário em que foi visto por último</td><td>não expira</td></tr>
+  <tr><td><code>notif:nao_lidas:{id}</code></td><td>STRING</td><td>contador (<code>INCR</code>, zera ao ler)</td><td>não expira</td></tr>
+  <tr><td><code>notif:recentes:{id}</code></td><td>LIST</td><td>últimas 20 notificações em JSON (<code>LPUSH</code> + <code>LTRIM</code>)</td><td>não expira</td></tr>
+  <tr><td><code>cache:perfil:{id}</code></td><td>STRING</td><td>JSON do perfil vindo do MongoDB</td><td>5 min; apagado ao editar o perfil</td></tr>
+  <tr><td><code>cache:tags_em_alta</code></td><td>STRING</td><td>resultado da agregação das tags</td><td>60 s; apagado ao publicar</td></tr>
+</table>
+<ul>
+  <li><strong>Por que ZSET na presença:</strong> com o horário como score, "quem está online" vira uma consulta por faixa (<code>ZREVRANGEBYSCORE</code>), sem varrer chaves.</li>
+  <li><strong>Por que <code>INCR</code> no contador:</strong> é atômico; duas notificações ao mesmo tempo nunca se perdem.</li>
+  <li><strong>Cache-aside:</strong> a aplicação lê o cache; se faltar, lê o MongoDB e grava no cache. O painel Bastidores mostra "cache HIT" ou "cache MISS".</li>
+  <li><strong>Login em pipeline:</strong> HASH, EXPIRE, SADD e ZADD vão juntos numa transação do Redis.</li>
+</ul>
+
+<h3><span class="banco b-neo4j">Neo4j</span> grafo</h3>
+<pre><code>(:Pessoa {id, nome, titulo, mentor, anos_experiencia})
+(:Habilidade {nome, categoria})
+(:Empresa {nome, setor})
+
+(:Pessoa)-[:CONECTADO_COM {desde}]->(:Pessoa)            gravado num sentido, lido sem direção
+(:Pessoa)-[:POSSUI_HABILIDADE {nivel: 1..5}]->(:Habilidade)
+(:Pessoa)-[:TRABALHA_EM {cargo, desde, ate}]->(:Empresa)  ate nulo = emprego atual
+(:Pessoa)-[:QUER_APRENDER]->(:Habilidade)                 extensão: critério da recomendação</code></pre>
+<ul>
+  <li><strong>Constraints de unicidade:</strong> <code>Pessoa.id</code>, <code>Habilidade.nome</code>, <code>Empresa.nome</code> (cada uma cria também um índice). Índice em <code>Pessoa.nome</code>.</li>
+  <li><strong><code>QUER_APRENDER</code></strong> foi acrescentado ao modelo do enunciado: sem ele, "recomendar mentor" não teria critério.</li>
+  <li><strong><code>nome</code> e <code>titulo</code></strong> são cópia mínima do MongoDB, para desenhar o grafo sem ir ao outro banco. <code>titulo</code> é editável e serve de exemplo de propagação de dado duplicado.</li>
+</ul>
+
+<h2 id="consistencia">9. Consistência entre bancos e tratamento de falhas</h2>
+
+<p>Não existe transação que cubra três bancos diferentes. O orquestrador segue duas regras, sempre as mesmas:</p>
+<ol>
+  <li><strong>Dado que existe em dois bancos fica igual nos dois.</strong> Grava primeiro no MongoDB (fonte da verdade);
+      se o Neo4j falhar, desfaz a gravação do MongoDB (compensação) e recusa a ação com mensagem clara.</li>
+  <li><strong>Efeito colateral nunca desfaz a ação principal.</strong> Notificação, contador, presença e cache são
+      "melhor esforço": se falharem, a ação continua valendo e a tela mostra um aviso.</li>
+</ol>
+<table>
+  <tr><th>Situação</th><th>O que acontece</th><th>Teste</th></tr>
+  <tr><td>Cadastro: Neo4j falha depois do MongoDB gravar</td><td>documento removido do MongoDB; cadastro recusado</td><td><code>test_cadastro_desfaz_mongo_se_neo4j_falhar</code></td></tr>
+  <tr><td>Editar título com Neo4j fora do ar</td><td>título volta ao valor anterior no MongoDB; edição recusada</td><td><code>test_titulo_volta_se_neo4j_falhar</code></td></tr>
+  <tr><td>Publicar com Neo4j fora do ar</td><td>post salvo; conexões não notificadas; aviso</td><td><code>test_neo4j_fora_post_e_salvo_sem_notificar</code></td></tr>
+  <tr><td>Conectar com Redis fora do ar</td><td>conexão mantida; aviso de que não foi possível notificar</td><td><code>test_redis_fora_conexao_e_mantida_com_aviso</code></td></tr>
+  <tr><td>Feed com Neo4j fora do ar</td><td>mostra só os meus posts, com aviso</td><td><code>test_neo4j_fora_feed_mostra_so_meus_posts_com_aviso</code></td></tr>
+  <tr><td>Cache corrompido</td><td>conta como MISS e lê do MongoDB</td><td><code>test_cache_do_perfil_que_nao_e_objeto_conta_como_miss</code></td></tr>
+  <tr><td>Neo4j subindo ou parando</td><td>tratado como fora do ar, sem traceback</td><td><code>test_neo4j_iniciando_ou_parando_vira_BancoIndisponivel</code></td></tr>
+</table>
+<p><strong>Disjuntor:</strong> depois de uma falha de conexão, o serviço passa 10 s sem tentar de novo. A primeira tela com o
+banco parado ainda espera alguns segundos; as seguintes respondem na hora, com o aviso.</p>
+
+<h2 id="seguranca">10. Segurança</h2>
+<table>
+  <tr><th>Tema</th><th>Como o projeto trata</th></tr>
+  <tr><td>Senha</td><td>PBKDF2-HMAC-SHA256 da biblioteca padrão, 100.000 iterações, sal aleatório de 16 bytes por senha; comparação com <code>hmac.compare_digest</code> para não vazar informação pelo tempo de resposta</td></tr>
+  <tr><td>Sessão</td><td>Token aleatório; dados da sessão só no Redis, com expiração de 30 min sem uso; o usuário vê e encerra as próprias sessões</td></tr>
+  <tr><td>Injeção</td><td>Cypher sempre com <code>$parâmetros</code>; o único valor fixado no texto é o limite de saltos, um inteiro do próprio código (<code>_fixar</code>), porque o Cypher não aceita parâmetro ali</td></tr>
+  <tr><td>Anexo</td><td>Só PNG, JPEG ou PDF, até 5 MB, com o conteúdo conferido (não só a extensão)</td></tr>
+  <tr><td>Segredos</td><td>Senhas e endereços vêm do <code>.env</code>, que não vai para o repositório; o modelo é o <code>.env.example</code></td></tr>
+  <tr><td>Rede</td><td>Portas publicadas só em 127.0.0.1</td></tr>
+  <tr><td>Dados</td><td>A carga e os testes apagam dados, por isso se recusam a rodar contra banco remoto sem confirmação explícita</td></tr>
+</table>
+
+<pre><code># app/servicos/seguranca.py
+ITERACOES = 100_000
+
+def gerar_hash(senha: str) -> str:
+    sal = os.urandom(16)
+    return f"pbkdf2${sal.hex()}${_derivar(senha, sal).hex()}"
+
+def conferir_senha(senha: str, senha_hash: str) -> bool:
+    formato, sal_hex, hash_hex = senha_hash.split("$")
+    ...
+    return hmac.compare_digest(_derivar(senha, sal), esperado)</code></pre>
+
+<h2 id="consultas">11. Referência de consultas</h2>
+
+<p>O projeto não expõe API REST: o Streamlit chama os serviços diretamente. Esta seção faz o papel de
+referência, com as consultas principais de cada banco.</p>
+
+<h3><span class="banco b-neo4j">Neo4j</span> graus de separação (<code>menor_caminho</code>)</h3>
+<pre><code>MATCH (a:Pessoa {id: $origem}), (b:Pessoa {id: $destino})
+MATCH caminho = shortestPath((a)-[:CONECTADO_COM*..6]-(b))
+RETURN [n IN nodes(caminho) | {id: n.id, nome: n.nome, titulo: n.titulo}] AS pessoas,
+       length(caminho) AS graus</code></pre>
+
+<h3><span class="banco b-neo4j">Neo4j</span> recomendação de mentores (<code>recomendar_mentores</code>)</h3>
+<pre><code>MATCH (eu:Pessoa {id: $id})
+MATCH (m:Pessoa)-[ph:POSSUI_HABILIDADE]->(h:Habilidade)
+WHERE m.mentor = true AND m &lt;&gt; eu AND ph.nivel >= 4 AND h.nome IN $habilidades
+WITH eu, m, collect({nome: h.nome, nivel: ph.nivel}) AS habilidades, avg(ph.nivel) AS nivel_medio
+OPTIONAL MATCH caminho = shortestPath((eu)-[:CONECTADO_COM*..6]-(m))
+OPTIONAL MATCH (eu)-[:CONECTADO_COM]-(comum:Pessoa)-[:CONECTADO_COM]-(m)
+...
+RETURN m.id, m.nome, habilidades, graus, em_comum, via,
+       3 * size(habilidades) + nivel_medio + em_comum - coalesce(graus, 6) AS pontuacao
+ORDER BY pontuacao DESC, nome ASC LIMIT $limite</code></pre>
+<p>A pontuação favorece quem domina mais habilidades desejadas, com nível mais alto, mais amigos em comum
+e menos graus de distância. Cada resultado traz o porquê: as habilidades, os graus e o primeiro intermediário ("via").</p>
+
+<h3><span class="banco b-redis">Redis</span> comandos por ação</h3>
+<table>
+  <tr><th>Ação</th><th>Comandos</th></tr>
+  <tr><td>Login</td><td><code>HSET sessao:{token} ...</code>, <code>EXPIRE sessao:{token} 1800</code>, <code>SADD usuario:{id}:sessoes {token}</code>, <code>ZADD presenca:online {agora} {id}</code>, <code>HSET presenca:visto {id} {agora}</code></td></tr>
+  <tr><td>Cada clique</td><td><code>HSET sessao:{token} ultimo_acesso {agora}</code>, <code>EXPIRE sessao:{token} 1800</code></td></tr>
+  <tr><td>Quem está online</td><td><code>ZREMRANGEBYSCORE presenca:online -inf ({agora - 90}</code> (limpa sinal vencido), depois <code>ZREVRANGEBYSCORE presenca:online +inf {agora - 90}</code></td></tr>
+  <tr><td>Nova notificação</td><td><code>INCR notif:nao_lidas:{id}</code>, <code>LPUSH notif:recentes:{id} {json}</code>, <code>LTRIM notif:recentes:{id} 0 19</code></td></tr>
+  <tr><td>Marcar como lidas</td><td><code>SET notif:nao_lidas:{id} 0</code></td></tr>
+  <tr><td>Perfil</td><td><code>GET cache:perfil:{id}</code>; se faltar, <code>SET cache:perfil:{id} {json} EX 300</code></td></tr>
+</table>
+
+<h3><span class="banco b-mongo">MongoDB</span> tags em alta</h3>
+<pre><code>db.posts.aggregate([
+  { $unwind: "$tags" },
+  { $group: { _id: "$tags", total: { $sum: 1 } } },
+  { $sort: { total: -1, _id: 1 } },
+  { $limit: 8 }
+])</code></pre>
+
+<p>Mais consultas prontas para a arguição, com o comando de abrir cada shell, estão em
+<code>docs/guia_da_defesa.md</code>, seção 5.</p>
+
+<h2 id="testes">12. Testes e validação</h2>
+
+<div class="nota"><p>Todos os resultados abaixo foram medidos de fato, em 26/11/2026, numa máquina
+Windows 11 com os bancos no Docker. Nenhum número desta seção é estimado.</p></div>
+
+<h3>Estratégia</h3>
+<table>
+  <tr><th>Tipo</th><th>Como</th><th>Arquivos</th></tr>
+  <tr><td>Serviço (integração com o banco real)</td><td>Cada serviço contra o banco do Docker, com os dados de exemplo, cujas respostas são conhecidas</td><td><code>test_mongo_service.py</code>, <code>test_redis_service.py</code>, <code>test_neo4j_service.py</code></td></tr>
+  <tr><td>Orquestração</td><td>Fluxos que cruzam bancos, inclusive compensação e banco fora do ar</td><td><code>test_orquestrador.py</code>, <code>test_disjuntor.py</code></td></tr>
+  <tr><td>Interface</td><td>As três telas abertas com o <code>AppTest</code> do Streamlit</td><td><code>test_app.py</code>, <code>test_pagina_*.py</code></td></tr>
+  <tr><td>Infraestrutura</td><td>Carga, configuração, trava de banco remoto, registro do painel Bastidores</td><td><code>test_carga.py</code>, <code>test_config.py</code>, <code>test_registro.py</code>, <code>test_bastidores.py</code></td></tr>
+  <tr><td>Sistema (navegador)</td><td>Roteiro da demonstração executado com Playwright num Chromium sem janela</td><td>execução manual automatizada, fora de <code>tests/</code></td></tr>
+</table>
+
+<h3>Resultado da suíte automatizada</h3>
+<pre><code>> .venv\Scripts\python -m pytest -q
+159 passed in 380.78s (0:06:20)</code></pre>
+
+<h3>Teste de sistema no navegador</h3>
+<table>
+  <tr><th>ID</th><th>Cenário</th><th>Resultado esperado</th><th>Status</th></tr>
+  <tr><td>TS01</td><td>Entrar como Ana Beatriz Lima pelo modo demonstração</td><td>Tela inicial com o nome dela na barra lateral</td><td class="ok">Passou</td></tr>
+  <tr><td>TS02</td><td>Ver o contador de não lidas</td><td>"3 não lidas" na barra lateral</td><td class="ok">Passou</td></tr>
+  <tr><td>TS03</td><td>Publicar um post e abrir o painel Bastidores</td><td>Post no feed; MongoDB, Redis e Neo4j listados no painel</td><td class="ok">Passou</td></tr>
+  <tr><td>TS04</td><td>Abrir a aba Perfil</td><td>Experiências, formação e habilidades visíveis</td><td class="ok">Passou</td></tr>
+  <tr><td>TS05</td><td>Abrir Presença e Notificações</td><td>Indicador online, não lidas e "Minhas sessões"</td><td class="ok">Passou</td></tr>
+  <tr><td>TS06</td><td>Graus de separação até Marina e até José; buscar mentores</td><td>"Você → Eduarda → Marina: 2 graus"; José sem caminho; mentores listados</td><td class="ok">Passou</td></tr>
+  <tr><td>TS07</td><td>Erros no console do navegador e tracebacks na tela</td><td>Nenhum</td><td class="ok">Passou</td></tr>
+</table>
+
+<h3>Subida do ambiente</h3>
+<table>
+  <tr><th>Verificação</th><th>Resultado</th></tr>
+  <tr><td><code>docker compose up -d --build</code> a partir do zero (sem imagem local)</td><td class="ok">Imagem construída uma vez; <code>carga</code> terminou com código 0; <code>app</code> no ar</td></tr>
+  <tr><td>Correção aplicada em 26/11/2026</td><td>Antes, <code>carga</code> e <code>app</code> construíam a mesma imagem em paralelo e a primeira subida falhava com "already exists"</td></tr>
+</table>
+
+<h2 id="pastas">13. Estrutura de pastas</h2>
+<pre><code>conecta-talentos/
+├── docker-compose.yml        bancos + carga + app (+ perfil "ferramentas")
+├── Dockerfile                imagem da aplicação (python:3.11-slim)
+├── requirements.txt          versões fixadas
+├── .env.example              modelo do .env (endereços, senhas, MODO_DEMO)
+├── .streamlit/config.toml    tema e limite de upload (5 MB)
+├── app/
+│   ├── Inicio.py             ponto de entrada: login, barra lateral, navegação
+│   ├── config.py             lê o .env; constantes e trava de endereço local
+│   ├── estado.py             serviços e usuário logado de cada aba
+│   ├── paginas/
+│   │   ├── entrada.py              login, cadastro e "Entrar como..."
+│   │   ├── feed_perfil.py          Tela 1: Feed e Perfil
+│   │   ├── presenca_notificacoes.py  Tela 2: Presença e Notificações
+│   │   └── rede_mentores.py        Tela 3: Rede e Mentores
+│   ├── componentes/          bastidores.py, cartoes.py, grafo.py
+│   └── servicos/
+│       ├── mongo_service.py  redis_service.py  neo4j_service.py
+│       ├── orquestrador.py   ações que cruzam bancos e a regra de consistência
+│       ├── registro.py       o que alimenta o painel Bastidores
+│       ├── disjuntor.py      pausa de 10 s depois de uma falha de conexão
+│       ├── seguranca.py      hash de senha (PBKDF2)
+│       └── erros.py          BancoIndisponivel, ErroDeNegocio, EmailJaCadastrado
+├── scripts/
+│   ├── dados_exemplo.py      dados fictícios, uma fonte só para os três bancos
+│   ├── carga_mongo.py  carga_redis.py  carga_neo4j.py
+│   └── carga_inicial.py      roda as três (com a trava de banco remoto)
+├── tests/                    pytest + AppTest (159 testes)
+└── docs/
+    ├── design.md             design aprovado
+    ├── guia_da_defesa.md     roteiro da demo, perguntas prováveis, consultas prontas
+    ├── divisao-da-equipe.md  responsabilidade de cada integrante
+    └── documentacao.html     este documento</code></pre>
+
+<h2 id="executar">14. Como executar</h2>
+
+<h3>Pré-requisitos</h3>
+<ul>
+  <li>Docker Desktop aberto, com Docker Compose.</li>
+  <li>Para rodar os testes ou o Streamlit fora do container: Python 3.11.</li>
+  <li>Portas 8501, 27017, 6379, 7474 e 7687 livres.</li>
+</ul>
+
+<h3>Subir tudo (um comando)</h3>
+<pre><code># primeira vez: criar o .env a partir do modelo
+cp .env.example .env              # PowerShell: Copy-Item .env.example .env
+
+# sempre
+docker compose up -d --build
+docker compose ps -a              # bancos (healthy), carga Exited (0), app Up (healthy)</code></pre>
+<p>Ordem de subida: os três bancos ficam saudáveis; a <code>carga</code> cria coleções, validação, índices e
+constraints e carrega os dados de exemplo (só se o banco estiver vazio); o <code>app</code> sobe depois que a carga
+termina com código 0. Abra <strong>http://127.0.0.1:8501</strong>.</p>
+
+<h3>Desenvolver (bancos no Docker, Streamlit na máquina)</h3>
+<pre><code>docker compose up -d mongo redis neo4j
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+python scripts/carga_inicial.py         # apaga e recarrega os dados de exemplo
+streamlit run app/Inicio.py</code></pre>
+
+<h3>Rodar os testes</h3>
+<pre><code>.venv\Scripts\python -m pytest -q</code></pre>
+<div class="nota"><p><strong>Atenção:</strong> os testes rodam sobre os mesmos bancos da demonstração e recarregam
+os dados de exemplo no começo e no fim. Tudo o que foi criado pela aplicação é apagado.</p></div>
+
+<h3>Variáveis de ambiente (<code>.env</code>)</h3>
+<table>
+  <tr><th>Variável</th><th>Exemplo</th><th>Para quê</th></tr>
+  <tr><td><code>MONGO_URI</code></td><td><code>mongodb://127.0.0.1:27017</code></td><td>endereço do MongoDB</td></tr>
+  <tr><td><code>MONGO_DB</code></td><td><code>conecta_talentos</code></td><td>nome do banco</td></tr>
+  <tr><td><code>REDIS_URL</code></td><td><code>redis://127.0.0.1:6379/0</code></td><td>endereço do Redis</td></tr>
+  <tr><td><code>NEO4J_URI</code></td><td><code>bolt://127.0.0.1:7687</code></td><td>endereço do Neo4j (item 3.1 do enunciado)</td></tr>
+  <tr><td><code>NEO4J_USERNAME</code>, <code>NEO4J_PASSWORD</code>, <code>NEO4J_DATABASE</code></td><td>ver <code>.env.example</code></td><td>credenciais do Neo4j</td></tr>
+  <tr><td><code>MODO_DEMO</code></td><td><code>1</code></td><td>liga o "Entrar como..."</td></tr>
+  <tr><td><code>SENHA_DEMO</code></td><td>ver <code>.env.example</code></td><td>senha dos 30 usuários de exemplo</td></tr>
+</table>
+<p>Usamos <code>127.0.0.1</code> e não <code>localhost</code>: no Windows, <code>localhost</code> tenta IPv6 primeiro e cada primeira conexão esperava 2 s.</p>
+
+<h3>Endereços</h3>
+<table>
+  <tr><th>O quê</th><th>Endereço</th></tr>
+  <tr><td>Aplicação</td><td>http://127.0.0.1:8501</td></tr>
+  <tr><td>Neo4j Browser</td><td>http://127.0.0.1:7474 (conectar em <code>bolt://127.0.0.1:7687</code>)</td></tr>
+  <tr><td>Mongo Express (opcional)</td><td>http://127.0.0.1:8081</td></tr>
+  <tr><td>Redis Insight (opcional)</td><td>http://127.0.0.1:5540</td></tr>
+</table>
+
+<h2 id="uso">15. Instruções de uso e roteiro da demonstração</h2>
+
+<h3>Usuários de exemplo</h3>
+<p>Os 30 usuários usam e-mail <code>primeiro-nome@exemplo.com</code> e a senha de <code>SENHA_DEMO</code>.</p>
+<table>
+  <tr><th>Pessoa</th><th>E-mail</th><th>Por que é útil na demonstração</th></tr>
+  <tr><td>Ana Beatriz Lima</td><td><code>ana@exemplo.com</code></td><td>Júnior; quer aprender Neo4j, Machine Learning e Kubernetes; começa com 3 notificações</td></tr>
+  <tr><td>Bruno Carvalho</td><td><code>bruno@exemplo.com</code></td><td>Conexão da Ana; bom para a segunda aba do navegador</td></tr>
+  <tr><td>Marina Albuquerque</td><td><code>marina@exemplo.com</code></td><td>Mentora sênior, com emprego anterior no histórico</td></tr>
+  <tr><td>Otávio Lucena</td><td><code>otavio@exemplo.com</code></td><td>Estagiário; quer aprender React, Node.js e Docker</td></tr>
+  <tr><td>José Tavares</td><td><code>jose@exemplo.com</code></td><td>Sem conexões: mostra o caso "não há caminho"</td></tr>
+</table>
+
+<h3>Roteiro (cerca de 5 minutos)</h3>
+<table>
+  <tr><th>Passo</th><th>O que fazer</th><th>Banco em destaque</th><th>Quem narra</th></tr>
+  <tr><td>1</td><td>Entrar como Ana</td><td>MongoDB + Redis</td><td>Paulo</td></tr>
+  <tr><td>2</td><td>Feed e o cache das tags em alta</td><td>MongoDB + Redis</td><td>Paulo</td></tr>
+  <tr><td>3</td><td>Perfil e o cache do perfil (MISS, depois HIT)</td><td>MongoDB</td><td>Flávia</td></tr>
+  <tr><td>4</td><td>Bruno publica na segunda aba; o sininho da Ana sobe</td><td>Redis</td><td>Eduardo</td></tr>
+  <tr><td>5</td><td>Marcar notificações como lidas</td><td>Redis + MongoDB</td><td>Eduardo</td></tr>
+  <tr><td>6</td><td>Graus de separação até Marina e até José</td><td>Neo4j</td><td>Joalisson</td></tr>
+  <tr><td>7</td><td>Buscar mentores e conectar</td><td>Neo4j + os três</td><td>Joalisson</td></tr>
+  <tr><td>8</td><td>Sair</td><td>Redis</td><td>Paulo</td></tr>
+</table>
+<p>Em cada passo, abra o painel <strong>Bastidores</strong> para mostrar os comandos enviados a cada banco. O roteiro
+detalhado, com o que dizer em cada passo, está em <code>docs/guia_da_defesa.md</code>, seção 2.</p>
+
+<h3>Antes da apresentação</h3>
+<pre><code>docker compose ps -a                                         # tudo saudável
+docker compose run --rm carga python scripts/carga_inicial.py  # dados de exemplo limpos</code></pre>
+
+<h2 id="limitacoes">16. Limitações e trabalhos futuros</h2>
+
+<h3>Limitações conhecidas (decisões conscientes)</h3>
+<ul>
+  <li><strong>O nome não é editável.</strong> Ele está copiado em posts, comentários, notificações, sessão e grafo. O título é editável e serve de exemplo de propagação.</li>
+  <li><strong>Recarregar a página (F5) desconecta.</strong> O token fica na sessão da aba do Streamlit; a sessão no Redis expira em 30 min ou pode ser encerrada pela tela de Presença.</li>
+  <li><strong>A senha do Neo4j não pode ter espaço, aspas nem <code>$</code></strong>, porque entra no comando de healthcheck do Compose.</li>
+  <li><strong>Projeto didático, não preparado para produção:</strong> sem HTTPS, sem recuperação de senha, MongoDB e Redis sem autenticação (portas abertas só para a própria máquina).</li>
+  <li><strong>Neo4j AuraDB</strong> funciona só com o Streamlit fora do Docker; no Compose, o endereço do Neo4j é fixo no container.</li>
+</ul>
+
+<h3>Trabalhos futuros</h3>
+<ul>
+  <li>Sessão que sobrevive ao F5 (token em cookie seguro).</li>
+  <li>Autenticação no MongoDB e no Redis, e HTTPS.</li>
+  <li>Edição do nome com propagação para todas as cópias.</li>
+  <li>Algoritmos do Neo4j Graph Data Science (por exemplo, centralidade para achar "pontes" da rede).</li>
+  <li>Notificações em tempo real por Redis Pub/Sub no lugar da atualização a cada 5 s.</li>
+</ul>
+
+<h2 id="referencias">17. Referências</h2>
+<ul>
+  <li>SADALAGE, Pramod J.; FOWLER, Martin. <strong>NoSQL Distilled: A Brief Guide to the Emerging World of Polyglot Persistence</strong>. Addison-Wesley, 2012.</li>
+  <li>ROBINSON, Ian; WEBBER, Jim; EIFREM, Emil. <strong>Graph Databases</strong>. 2. ed. O'Reilly, 2015.</li>
+  <li>KLEPPMANN, Martin. <strong>Designing Data-Intensive Applications</strong>. O'Reilly, 2017.</li>
+  <li>MONGODB. <strong>MongoDB Manual</strong>: Schema Validation, Indexes, TTL Indexes, GridFS, Aggregation Pipeline.</li>
+  <li>REDIS. <strong>Redis Documentation</strong>: Data Types (Hash, Set, Sorted Set, List, String), EXPIRE, Pipelines e Transactions.</li>
+  <li>NEO4J. <strong>Cypher Manual</strong>: shortestPath, MERGE, Constraints.</li>
+  <li>STREAMLIT. <strong>Streamlit Documentation</strong>: Session State, Fragments, AppTest.</li>
+  <li>OWASP FOUNDATION. <strong>Password Storage Cheat Sheet</strong>.</li>
+</ul>
+
+<footer>
+  <p><strong>Conecta Talentos</strong>: rede social profissional e plataforma de mentoria</p>
+  <p>Projeto final da disciplina Implementação de Bancos de Dados NoSQL</p>
+</footer>
+
+</main>
+</body>
+</html>
